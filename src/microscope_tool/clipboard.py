@@ -12,8 +12,8 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, GdkPixbuf, Gtk
 
 CLIPBOARD_MODES: dict[str, str] = {
-    "path": "フルパス (ローカルAI)",
-    "file": "ファイル本体 (クラウドAI)",
+    "path": "フルパス (CLI・IDE型AI)",
+    "file": "ファイル本体 (Webチャット)",
 }
 
 _TARGET_IMAGE_PNG = 1

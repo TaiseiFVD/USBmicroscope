@@ -106,7 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--clipboard-mode",
         choices=("path", "file"),
         default=None,
-        help="クリップボード連携モード: path (フルパス・ローカルAI用) / file (ファイル本体・クラウドAI用)",
+        help="クリップボード連携モード: path (フルパス・CLI/IDE型AI向け) / file (ファイル本体・Webチャット向け)",
     )
     parser.add_argument(
         "--capture-hotkey",

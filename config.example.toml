@@ -19,7 +19,7 @@ jpeg_quality = 95
 video_codec = "h264"
 # ハードウェアエンコーダ: "auto" | "nvenc" | "vaapi" | "software"
 video_encoder = "auto"
-# クリップボード連携モード: "path" (フルパス・ローカルAI用) | "file" (ファイル本体・クラウドAI用)
+# クリップボード連携モード: "path" (フルパス・CLI/IDE型AI向け) | "file" (ファイル本体・Webチャット向け)
 clipboard_mode = "path"
 
 [hotkeys]

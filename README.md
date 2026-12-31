@@ -1,7 +1,7 @@
 # USB顕微鏡ツール (usb-microscope-tool)
 
 USBデジタル顕微鏡の映像を低遅延プレビューし、静止画撮影・動画録画・クリップボード連携を行う Linux (X11) 向けツールです。
-SMD マーキング読み取り・半田付け確認・基板チェックなどで撮った画像・動画を、そのままローカル AI エージェント（Antigravity 等）やクラウド AI（ChatGPT / Gemini / Claude 等）へ貼り付けて渡す用途に特化しています。
+SMD マーキング読み取り・半田付け確認・基板チェックなどで撮った画像・動画を、そのまま CLI・IDE 型 AI エージェント（Antigravity / Claude Code / Cursor 等）や Web チャット型 AI（ChatGPT / Gemini / Claude 等）へ貼り付けて渡す用途に特化しています。
 
 ---
 
@@ -41,7 +41,7 @@ sudo apt install \
 # 低遅延の 480p モード（640x480 YUY2）で起動
 ./scripts/run.sh --mode 480p
 
-# クラウド AI 向けにファイル本体コピーモードで起動
+# Web チャット向けにファイル本体コピーモードで起動
 ./scripts/run.sh --clipboard-mode file
 
 # デバイス・解像度・保存先を指定して起動
@@ -68,7 +68,7 @@ sudo apt install \
 | `--format` | 入力形式優先: `auto` / `mjpeg` / `yuy2` / `h264` |
 | `-o`, `--output-dir` | 保存先フォルダ（既定: `~/Pictures/microscope`） |
 | `--image-format` | 静止画の初期圧縮方式: `png` / `jpeg` |
-| `--clipboard-mode` | クリップボード連携: `path`（フルパス・ローカルAI用）/ `file`（ファイル本体・クラウドAI用） |
+| `--clipboard-mode` | クリップボード連携: `path`（フルパス・CLI/IDE型AI向け）/ `file`（ファイル本体・Webチャット向け） |
 | `--capture-hotkey` | 静止画撮影のグローバルホットキー（例: `'<Ctrl><Alt>p'`, `'F9'`） |
 | `--record-hotkey` | 録画開始/停止のグローバルホットキー（例: `'<Ctrl><Alt>r'`, `'F10'`） |
 | `--no-hotkeys` | X11 グローバルホットキー登録を無効化 |
@@ -118,8 +118,8 @@ sudo apt install \
 - **ファイル名**: `YYYYMMDD_HHMMSS_mmm.<ext>`（日時＋ミリ秒）。同一ミリ秒内の連打時は `_001`, `_002`… の連番を `O_EXCL` で原子的に付与し、上書きを防止します。
 - **クリップボード連携**:
   - ツールバーの **クリップボード**、設定ファイル (`clipboard_mode = "path" | "file"`)、または CLI (`--clipboard-mode path|file`) で事前にモードを選択できます。
-    - **`フルパス (ローカルAI)`（既定）**: 保存したファイルの絶対パスをテキストとしてコピーします（Antigravity 等のローカル AI・端末向け）。
-    - **`ファイル本体 (クラウドAI)`**: 静止画は画像データ（`image/png` / `image/jpeg`）＋ファイル URI（`text/uri-list`）、動画はファイル URI（`text/uri-list`）としてクリップボードへ保持します（ChatGPT / Gemini / Claude 等のブラウザ入力欄へそのまま `Ctrl+V` で添付可能）。
+    - **`フルパス (CLI・IDE型AI)`（既定）**: 保存したファイルの絶対パスをテキストとしてコピーします（Antigravity / Claude Code / Cursor などローカルパスを直接参照できるツール・端末向け）。
+    - **`ファイル本体 (Webチャット)`**: 静止画は画像データ（`image/png` / `image/jpeg`）＋ファイル URI（`text/uri-list`）、動画はファイル URI（`text/uri-list`）としてクリップボードへ保持します（ChatGPT / Gemini / Claude などのブラウザ入力欄へそのまま `Ctrl+V` で添付可能）。
   - 静止画は書き込み・`fsync` 完了後に、動画は **EOS 処理とファイルフラッシュ完了後** にクリップボードへ反映します。
   - 保存失敗時（権限不足・書き込み不可等）は **クリップボードを一切書き換えず**、エラーを表示・通知します。
   - **保持の仕様**: GTK の X11 クリップボード機構で保持します。デスクトップ環境にクリップボードマネージャが常駐していない場合、本ツールを終了するとコピー済みの内容が消えることがあります。

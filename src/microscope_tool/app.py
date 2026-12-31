@@ -297,7 +297,7 @@ class MicroscopeWindow(Gtk.ApplicationWindow):
         self.config.output.clipboard_mode = active_cb_mode
         self.clipboard_mode_combo.set_active_id(active_cb_mode)
         self.clipboard_mode_combo.set_tooltip_text(
-            "撮影・録画完了時にクリップボードへ渡す形式（フルパス: ローカルAI向け / ファイル本体: クラウドAIへ直接貼付向け）"
+            "撮影・録画完了時にクリップボードへ渡す形式（フルパス: CLI/IDE型AI向け / ファイル本体: Webチャットへ直接貼付向け）"
         )
         self.clipboard_mode_combo.connect("changed", self._on_clipboard_mode_changed)
         settings_bar.pack_start(self.clipboard_mode_combo, False, False, 0)
