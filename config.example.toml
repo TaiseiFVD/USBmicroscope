@@ -1,0 +1,28 @@
+# USB顕微鏡ツール 設定ファイル例 (TOML)
+# 既定の配置先: ~/.config/usb-microscope-tool/config.toml
+
+[camera]
+# デバイスパス（空文字または未指定時は自動検出）
+device = "/dev/video0"
+# 希望解像度（0 の場合はカメラ既定）
+width = 1920
+height = 1080
+fps = 30
+
+[output]
+# 保存先フォルダ（~ はホームディレクトリに展開）
+directory = "~/Pictures/microscope"
+# 静止画の圧縮方式: "png" | "jpeg"
+image_format = "png"
+jpeg_quality = 95
+# 動画の圧縮方式: "h264" | "h265" | "vp9"
+video_codec = "h264"
+# ハードウェアエンコーダ: "auto" | "nvenc" | "vaapi" | "software"
+video_encoder = "auto"
+# クリップボード連携モード: "path" (フルパス・ローカルAI用) | "file" (ファイル本体・クラウドAI用)
+clipboard_mode = "path"
+
+[hotkeys]
+# X11 グローバルホットキー（Phase 5 で実装）
+capture = "<Ctrl><Alt>p"
+record_toggle = "<Ctrl><Alt>r"

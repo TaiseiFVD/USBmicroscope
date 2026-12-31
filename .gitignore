@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+*.swp
+*~
+
+# Internal planning docs (excluded from public repo)
+USB顕微鏡ツール 実装ロードマップ.md
+USB顕微鏡ツール 要件定義書 v0.2.md

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usb-microscope-tool"
+version = "0.1.0"
+description = "USB digital microscope capture & recording tool for Linux (X11) with GStreamer and GTK 3"
+requires-python = ">=3.11"
+# System packages (apt) provide PyGObject (GTK 3 / GStreamer 1.0 / libnotify) and python3-xlib:
+#   python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0
+#   gir1.2-notify-0.7 python3-xlib
+#   gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
+#   gstreamer1.0-plugins-ugly gstreamer1.0-vaapi
+dependencies = []
+
+[project.scripts]
+usb-microscope = "microscope_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
